@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <!-- De app mag enkel eigen bestanden laden, en buiten GitHub (om te delen) nergens iets naartoe sturen. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vaste kosten</title>
+  <meta name="description" content="Wie stort wat naar welke rekening">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1B2747">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="kop">
+    <div class="kop-binnen">
+      <button type="button" class="maandknop" id="vorigeMaand" aria-label="Vorige maand">‹</button>
+      <div class="maandblok">
+        <p class="maand" id="maandNaam" aria-live="polite"></p>
+        <p class="sync-regel" id="syncRegel" hidden></p>
+      </div>
+      <button type="button" class="maandknop" id="volgendeMaand"></button>
+    </div>
+  </header>
+
+  <main id="scherm" tabindex="-1"></main>
+
+  <nav class="tabs" aria-label="Schermen">
+    <a href="#overzicht" data-scherm="overzicht">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6 10v9h12v-9"/></svg>
+      <span>Overzicht</span>
+    </a>
+    <a href="#visa" data-scherm="visa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15h4"/></svg>
+      <span>Visa</span>
+    </a>
+    <a href="#kosten" data-scherm="kosten">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2zM9 9h6M9 13h6"/></svg>
+      <span>Kosten</span>
+    </a>
+    <a href="#loon" data-scherm="loon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-4 3.3-6 7-6s6.4 2 7 6"/></svg>
+      <span>Loon T</span>
+    </a>
+    <a href="#maanden" data-scherm="maanden">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>
+      <span>Maanden</span>
+    </a>
+  </nav>
+
+  <div class="melding" id="melding" role="status" hidden>
+    <span id="meldingTekst"></span>
+    <button type="button" id="meldingKnop" hidden>Ongedaan maken</button>
+  </div>
+
+  <dialog class="venster" id="venster" aria-labelledby="vensterTitel">
+    <h2 id="vensterTitel"></h2>
+    <p id="vensterTekst"></p>
+    <div class="venster-knoppen">
+      <button type="button" class="knop" id="vensterNee">Annuleren</button>
+      <button type="button" class="knop" id="vensterExtra" hidden></button>
+      <button type="button" class="knop vol" id="vensterJa"></button>
+    </div>
+  </dialog>
+
+  <dialog class="venster" id="koppelVenster" aria-labelledby="koppelTitel">
+    <h2 id="koppelTitel">Dit toestel koppelen</h2>
+    <p>De gedeelde gegevens staan in een privé-repository op GitHub. Gebruik op elk toestel dezelfde repository en token.</p>
+    <div class="groep">
+      <div class="veld">
+        <label for="koppelRepo">Repository</label>
+        <input class="invoer" id="koppelRepo" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="jouwnaam/vaste-kosten-data">
+      </div>
+      <div class="veld">
+        <label for="koppelToken">Token</label>
+        <input class="invoer" id="koppelToken" type="password" autocomplete="off" placeholder="github_pat_…">
+      </div>
+      <p class="fout" id="koppelFout" role="alert" hidden></p>
+      <a class="tekstknop" href="https://github.com/settings/personal-access-tokens/new?name=Vaste+kosten&amp;contents=write&amp;expires_in=none" target="_blank" rel="noopener noreferrer">Nog geen token? Maak er een op GitHub</a>
+    </div>
+    <div class="venster-knoppen">
+      <button type="button" class="knop" id="koppelNee">Annuleren</button>
+      <button type="button" class="knop vol" id="koppelJa">Koppelen</button>
+    </div>
+  </dialog>
+
+  <input type="file" id="backupBestand" accept="application/json,.json" hidden>
+
+  <script src="reken.js"></script>
+  <script src="sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
